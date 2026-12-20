@@ -12,6 +12,7 @@
     "@clerk/nextjs": "^7.15.3",
     "@prisma/client": "^6.19.3",
     "next": "16.5.3",
+    "openai": "^7.80.0",
     "prisma": "^6.19.3",
     "react": "19.3.1",
     "react-dom": "19.3.1",

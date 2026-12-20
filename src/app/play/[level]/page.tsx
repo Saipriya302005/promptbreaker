@@ -2,6 +2,7 @@ import { notFound, redirect } from "next/navigation";
 import { getOrCreateUser } from "@/lib/user";
 import { getCompletedLevels, isUnlocked } from "@/lib/progress";
 import { getLevel } from "@/lib/levels";
+import { Chat } from "@/components/Chat";
 
 export default async function PlayPage({
   params,
@@ -36,7 +37,7 @@ export default async function PlayPage({
         </p>
       </div>
 
-      <p className="mt-6 text-zinc-500">Chat coming on Day 4.</p>
+      <Chat level={id} />
     </div>
   );
 }
