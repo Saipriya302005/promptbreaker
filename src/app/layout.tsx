@@ -27,18 +27,29 @@ export default function RootLayout({
               <Link href="/" className="text-lg font-bold">
                 Prompt<span className="text-emerald-400">Breaker</span>
               </Link>
-              <div className="flex items-center gap-4 text-sm">
-  <Show when="signed-out">
-    <SignInButton mode="modal">
-      <button className="rounded-md bg-emerald-500 px-3 py-1.5 font-medium text-black hover:bg-emerald-400">
-        Sign in
-      </button>
-    </SignInButton>
-  </Show>
-  <Show when="signed-in">
-    <UserButton />
-  </Show>
-</div>
+
+              <div className="flex items-center gap-5 text-sm">
+                <Link href="/levels" className="text-zinc-300 hover:text-white">
+                  Levels
+                </Link>
+                <Link
+                  href="/leaderboard"
+                  className="text-zinc-300 hover:text-white"
+                >
+                  Leaderboard
+                </Link>
+
+                <Show when="signed-out">
+                  <SignInButton mode="modal">
+                    <button className="rounded-md bg-emerald-500 px-3 py-1.5 font-medium text-black hover:bg-emerald-400">
+                      Sign in
+                    </button>
+                  </SignInButton>
+                </Show>
+                <Show when="signed-in">
+                  <UserButton />
+                </Show>
+              </div>
             </nav>
           </header>
           <main className="mx-auto max-w-5xl px-4 py-8">{children}</main>
