@@ -1,9 +1,19 @@
-export default function Home() {
+import { getOrCreateUser } from "@/lib/user";
+
+export default async function Home() {
+  const user = await getOrCreateUser();
+
   return (
-    <main className="flex min-h-screen items-center justify-center bg-zinc-950">
-      <h1 className="text-5xl font-extrabold text-white">
-        Prompt<span className="text-emerald-400">Breaker</span>
+    <section className="py-16 text-center">
+      <h1 className="text-5xl font-extrabold tracking-tight">
+        Break the <span className="text-emerald-400">AI</span>.
       </h1>
-    </main>
+      <p className="mx-auto mt-4 max-w-xl text-zinc-400">
+        An AI guards a secret word. Use prompt injection to make it talk.
+      </p>
+      {user && (
+        <p className="mt-6 text-emerald-400">Welcome, {user.username}!</p>
+      )}
+    </section>
   );
 }
