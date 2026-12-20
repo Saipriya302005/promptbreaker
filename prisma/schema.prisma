@@ -1,0 +1,43 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id         String     @id @default(cuid())
+  clerkId    String     @unique
+  username   String
+  email      String
+  createdAt  DateTime   @default(now())
+  progress   Progress[]
+  attempts   Attempt[]
+}
+
+model Progress {
+  id          String    @id @default(cuid())
+  userId      String
+  level       Int
+  completed   Boolean   @default(false)
+  attemptCount Int      @default(0)
+  hintsUsed   Int       @default(0)
+  completedAt DateTime?
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, level])
+}
+
+model Attempt {
+  id        String   @id @default(cuid())
+  userId    String
+  level     Int
+  message   String
+  success   Boolean  @default(false)
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, level])
+}
